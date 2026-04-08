@@ -1,0 +1,3 @@
+热启动： 修改完代码自己就启动了
+清空terminal： ctrl+l
+配置port，直接打开，配置本地ip：package.json.scripts.start中添加 --port=端口号 --open --host=0.0.0.0

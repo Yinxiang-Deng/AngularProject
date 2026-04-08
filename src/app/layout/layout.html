@@ -1,0 +1,31 @@
+    <nz-layout class="layout">
+      <nz-header>
+        <app-header></app-header>
+      </nz-header>
+
+      <nz-content>
+        <!-- <nz-breadcrumb>
+          <nz-breadcrumb-item>Home</nz-breadcrumb-item>
+          <nz-breadcrumb-item>List</nz-breadcrumb-item>
+          <nz-breadcrumb-item>App</nz-breadcrumb-item>
+        </nz-breadcrumb> -->
+        <ng-container *ngTemplateOutlet="refTemplate; context: classobj">
+        </ng-container>
+        <ng-template #refTemplate let-name="name" let-teacher="teacher" let-link="link">
+          <p>课程名字:{{name}}</p>
+          <h5>老师是：{{teacher}}</h5>
+          <h5>链接是：{{link}}</h5>
+        </ng-template>
+      </nz-content>
+
+      <nz-footer>
+         <app-footer>
+          Ant Design ©{{ date.getFullYear() }} Implement By Angular
+         </app-footer>
+         <!-- <app-footer>
+            <div id="selector1">first selector</div>
+            <div id="selector2">second selector</div>
+            <div id="selector3">third selector</div>
+         </app-footer> -->
+      </nz-footer>
+    </nz-layout>

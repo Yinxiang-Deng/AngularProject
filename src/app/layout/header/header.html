@@ -1,0 +1,55 @@
+<!-- <a nz-dropdown [nzDropdownMenu]="menu">
+  首页
+</a>
+<a nz-dropdown [nzDropdownMenu]="menu">
+  全部课程
+</a>
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <ul nz-menu nzSelectable>
+    <li nz-menu-item>1st menu item</li>
+    <li nz-menu-item>2nd menu item</li>
+    <li nz-menu-item>3rd menu item</li>
+    <li nz-menu-item nzDanger>4th danger item</li>
+  </ul>
+</nz-dropdown-menu> -->
+
+<!-- 旧写法 (deprecated)
+<ng-container *ngFor="let item of menuList">
+  <a nz-dropdown [nzDropdownMenu]="menu" *ngIf="item.list else onlyShowItemName">
+    {{item.name}}
+  </a>
+  <nz-dropdown-menu #menu="nzDropdownMenu">
+    <ul nz-menu nzSelectable>
+      <li nz-menu-item *ngFor="let subItem of item.list">
+        {{subItem.name}}
+      </li>
+    </ul>
+  </nz-dropdown-menu>
+
+  <ng-template #onlyShowItemName>
+    <a>{{item.name}}</a>
+  </ng-template>
+</ng-container>
+-->
+
+<!-- 新写法 @for/@if -->
+ <a href="https://www.sikiedu.com/" target="_blank">
+  <img class="header-logo" src="/images/logo.png" alt="logo">
+ </a>
+@for (item of menuList; track item.name) {
+  @if (item.list) {
+    <a nz-dropdown [nzDropdownMenu]="menu" class="menu-title">
+      {{item.name}}
+      <nz-icon nzType="caret-down" nzTheme="outline" />
+    </a>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <ul nz-menu nzSelectable>
+        @for (subItem of item.list; track subItem.name) {
+          <li nz-menu-item>{{subItem.name}}</li>
+        }
+      </ul>
+    </nz-dropdown-menu>
+  } @else {
+    <a class="menu-title">{{item.name}}</a>
+  }
+}

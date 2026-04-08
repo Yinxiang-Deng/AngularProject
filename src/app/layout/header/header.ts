@@ -1,0 +1,63 @@
+import { Component } from '@angular/core';
+import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+
+interface menuInfo {
+  name:string,
+  link:string,
+  list?:menuInfo[]
+}
+@Component({
+  selector: 'app-header',
+  imports: [NzDropdownModule, NzIconModule],
+  templateUrl: './header.html',
+  styleUrl: './header.less',
+})
+export class Header {
+  menuList: menuInfo[] = [
+    { name: '首页', link: '/' },
+    {
+      name: '全部课程',
+      link: '/course/explore',
+    },
+    {
+      name: 'Unity',
+      link: '/classroom/5/introduction',
+    },
+    {
+      name: '虚幻',
+      link: '/classroom/11/introduction',
+    },
+    {
+      name: 'Cocos',
+      link: '/classroom/20/introduction',
+    },
+    {
+      name: 'Godot',
+      link: '/course/explore/godot',
+    },
+    {
+      name: 'Java',
+      link: '/classroom/13/introduction',
+    },
+    {
+      name: 'Python AI',
+      link: '/classroom/14/introduction',
+    },
+    {
+      name: '单卖课',
+      link: '/course/explore/dmk',
+    },
+    {
+      name: '其他',
+      link: '#',
+      list: [
+        { name: '独立游戏', link: '/course/explore/indie' },
+        { name: '游戏美术', link: '/course/explore/art' },
+        { name: '前端', link: '/course/explore/frontend' },
+        { name: 'Linux运维', link: '/course/explore/linux' },
+        { name: '大数据', link: '/course/explore/bigdata' },
+      ],
+    },
+  ];
+}
