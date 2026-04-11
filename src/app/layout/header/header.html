@@ -53,3 +53,11 @@
     <a class="menu-title">{{item.name}}</a>
   }
 }
+
+<nz-avatar [nzSize]="40" nz-dropdown [nzDropdownMenu]="theme"  class="header-theme" nzSrc="//zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png" />
+<nz-dropdown-menu #theme="nzDropdownMenu">
+  <ul nz-menu nzSelectable>
+    <li nz-menu-item (click)="changeTheme('default')">default theme</li>
+    <li nz-menu-item (click)="changeTheme('dark')">dark theme</li>
+  </ul>
+</nz-dropdown-menu>

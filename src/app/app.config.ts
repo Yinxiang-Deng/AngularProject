@@ -1,4 +1,5 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ThemeService } from './services/theme';
+import { APP_INITIALIZER, ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -8,6 +9,16 @@ import en from '@angular/common/locales/en';
 
 registerLocaleData(en);
 
+export function loadTheme(themeService:ThemeService):Function {
+  return () => themeService.changeTolocalThem();
+}
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes), provideNzI18n(en_US)],
+  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes), provideNzI18n(en_US),
+    {
+      provide:APP_INITIALIZER,
+      useFactory:loadTheme,
+      deps:[ThemeService],
+      multi:true
+    }
+  ],
 };

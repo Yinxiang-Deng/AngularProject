@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { ThemeService } from './../../services/theme';
+import { Component, OnInit } from '@angular/core';
 import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzAvatarModule } from 'ng-zorro-antd/avatar';
+
 
 interface menuInfo {
   name:string,
@@ -9,11 +12,11 @@ interface menuInfo {
 }
 @Component({
   selector: 'app-header',
-  imports: [NzDropdownModule, NzIconModule],
+  imports: [NzDropdownModule, NzIconModule, NzAvatarModule],
   templateUrl: './header.html',
   styleUrl: './header.less',
 })
-export class Header {
+export class Header implements OnInit {
   menuList: menuInfo[] = [
     { name: '首页', link: '/' },
     {
@@ -60,4 +63,17 @@ export class Header {
       ],
     },
   ];
+
+  // 要使用 `ngOnInit` 生命周期钩子，组件需要实现 `OnInit` 接口
+  ngOnInit() {
+   document.cookie="username=yinxiang"
+   sessionStorage.setItem("theme", "dark  ")
+  }
+
+  constructor(private themeService: ThemeService){}
+
+  changeTheme(theme:string) {
+    localStorage.setItem("theme", theme);
+    this.themeService.changeTolocalThem();
+  }
 }

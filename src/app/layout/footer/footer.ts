@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './footer.html',
   styleUrl: './footer.less',
 })
-export class Footer {}
+export class Footer {
+  date = new Date();
+}
