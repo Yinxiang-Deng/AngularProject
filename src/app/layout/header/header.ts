@@ -57,6 +57,9 @@ export class Header implements OnInit {
       link: '/for-else',
       list: [
         { name: '微信Aplan', link: '/wx-aplan' },
+        { name: '微信Aplan class', link: '/class' },
+        { name: '微信Aplan plan1', link: '/plan/1' },
+        { name: '微信Aplan plan2', link: '/plan/2' },
         { name: '独立游戏', link: '/course/explore/indie' },
         { name: '游戏美术', link: '/course/explore/art' },
         { name: '前端', link: '/course/explore/frontend' },

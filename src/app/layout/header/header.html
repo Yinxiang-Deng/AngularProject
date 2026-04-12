@@ -48,7 +48,7 @@
       <ul nz-menu nzSelectable>
         @for (subItem of item.list; track subItem.name) {
           <!-- routerLink 方式 -->
-          <li nz-menu-item [routerLink]="subItem.link" routerLinkActive="router-link-active" [queryParams]="{password: 'pw4all'}">{{subItem.name}}</li>
+          <li nz-menu-item [routerLink]="subItem.link" routerLinkActive="router-link-active" [queryParams]="{name:'class', type:'pw4all'}">{{subItem.name}}</li>
 
           <!-- 函数调用方式 -->
           <!-- <li nz-menu-item (click)="navigateToLink(subItem.link)"> {{subItem.name}} </li> -->
