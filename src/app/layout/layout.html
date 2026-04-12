@@ -9,18 +9,22 @@
           <nz-breadcrumb-item>List</nz-breadcrumb-item>
           <nz-breadcrumb-item>App</nz-breadcrumb-item>
         </nz-breadcrumb> -->
-        <ng-container *ngTemplateOutlet="refTemplate; context: classobj">
+
+        <!-- <ng-container *ngTemplateOutlet="refTemplate; context: classobj">
         </ng-container>
         <ng-template #refTemplate let-name="name" let-teacher="teacher" let-link="link">
           <p>课程名字:{{name}}</p>
           <h5>老师是：{{teacher}}</h5>
           <h5>链接是：{{link}}</h5>
-        </ng-template>
+        </ng-template> -->
+
+         <!-- 使用ng-content进行 内容投影，投app.html中的<app-layout>里面的<router-outlet> -->
+        <ng-content></ng-content>
       </nz-content>
 
       <nz-footer>
          <app-footer>
-          Ant Design ©{{ date.getFullYear() }} Implement By Angular
+          <!-- Ant Design ©{{ date.getFullYear() }} Implement By Angular -->
          </app-footer>
          <!-- <app-footer>
             <div id="selector1">first selector</div>

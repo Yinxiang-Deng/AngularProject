@@ -38,19 +38,25 @@
  </a>
 @for (item of menuList; track item.name) {
   @if (item.list) {
-    <a nz-dropdown [nzDropdownMenu]="menu" class="menu-title">
+    <!-- 用routerLink 进行路由跳转-->
+     <!-- __自动添加 CSS 类__：当链接对应的路由处于激活状态时，Angular 会自动将 `router-link-active` 这个 CSS 类添加到该元素上 -->
+    <a nz-dropdown [nzDropdownMenu]="menu" class="menu-title" [routerLink]="item.link" routerLinkActive="router-link-active">
       {{item.name}}
       <nz-icon nzType="caret-down" nzTheme="outline" />
     </a>
     <nz-dropdown-menu #menu="nzDropdownMenu">
       <ul nz-menu nzSelectable>
         @for (subItem of item.list; track subItem.name) {
-          <li nz-menu-item>{{subItem.name}}</li>
+          <!-- routerLink 方式 -->
+          <li nz-menu-item [routerLink]="subItem.link" routerLinkActive="router-link-active" [queryParams]="{password: 'pw4all'}">{{subItem.name}}</li>
+
+          <!-- 函数调用方式 -->
+          <!-- <li nz-menu-item (click)="navigateToLink(subItem.link)"> {{subItem.name}} </li> -->
         }
       </ul>
     </nz-dropdown-menu>
   } @else {
-    <a class="menu-title">{{item.name}}</a>
+    <a class="menu-title" [routerLink]="item.link" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">{{item.name}}</a>
   }
 }
 

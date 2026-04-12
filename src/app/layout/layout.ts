@@ -3,12 +3,11 @@ import { Component } from '@angular/core';
 import { Header } from './header/header';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
-import { NgTemplateOutlet } from '@angular/common';
 
 
 @Component({
   selector: 'app-layout',
-  imports: [Header, Footer,NzLayoutModule, NzDropdownModule, NgTemplateOutlet],
+  imports: [Header, Footer,NzLayoutModule, NzDropdownModule],
   templateUrl: './layout.html',
   styleUrl: './layout.less',
 })

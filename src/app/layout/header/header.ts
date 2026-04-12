@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
+import { Router, RouterModule } from '@angular/router';
 
 
 interface menuInfo {
@@ -12,13 +13,13 @@ interface menuInfo {
 }
 @Component({
   selector: 'app-header',
-  imports: [NzDropdownModule, NzIconModule, NzAvatarModule],
+  imports: [NzDropdownModule, NzIconModule, NzAvatarModule, RouterModule],
   templateUrl: './header.html',
   styleUrl: './header.less',
 })
 export class Header implements OnInit {
   menuList: menuInfo[] = [
-    { name: '首页', link: '/' },
+    { name: '首页', link: '' },
     {
       name: '全部课程',
       link: '/course/explore',
@@ -53,8 +54,9 @@ export class Header implements OnInit {
     },
     {
       name: '其他',
-      link: '#',
+      link: '/for-else',
       list: [
+        { name: '微信Aplan', link: '/wx-aplan' },
         { name: '独立游戏', link: '/course/explore/indie' },
         { name: '游戏美术', link: '/course/explore/art' },
         { name: '前端', link: '/course/explore/frontend' },
@@ -70,10 +72,14 @@ export class Header implements OnInit {
    sessionStorage.setItem("theme", "dark  ")
   }
 
-  constructor(private themeService: ThemeService){}
+  constructor(private themeService: ThemeService, private router:Router){}
 
   changeTheme(theme:string) {
     localStorage.setItem("theme", theme);
     this.themeService.changeTolocalThem();
+  }
+
+  navigateToLink(link: string) {
+    this.router.navigate([link], { queryParams: { password: 'pw4all' } });
   }
 }
