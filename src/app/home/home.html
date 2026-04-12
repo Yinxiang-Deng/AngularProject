@@ -1,1 +1,7 @@
-<p>home works!</p>
+<nz-carousel nzAutoPlay>
+  @for (item of list; track item) {
+    <div nz-carousel-content>
+      <img [src]="item.src" alt="">
+    </div>
+  }
+</nz-carousel>
