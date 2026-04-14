@@ -5,3 +5,11 @@
     </div>
   }
 </nz-carousel>
+
+<div class="home-content">
+  <h2>网校课程</h2>
+  <h4>精选网校课程，满足你的学习兴趣。</h4>
+  @for (item of courseList; track item; let idx = $index) {
+    <button nz-button nzType="text" [class]="idx===selectIndex ? 'course-type' : ''" (click)="selectIndex=idx">{{item.type}}</button>
+  }
+</div>
