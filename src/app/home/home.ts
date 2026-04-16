@@ -3,10 +3,11 @@ import { NzCarouselModule } from 'ng-zorro-antd/carousel';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzSegmentedModule } from 'ng-zorro-antd/segmented';
 import { NzGridModule } from 'ng-zorro-antd/grid';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
-  imports: [NzCarouselModule, NzButtonModule, NzSegmentedModule, NzGridModule],
+  imports: [NzCarouselModule, NzButtonModule, NzSegmentedModule, NzGridModule, FormsModule],
   templateUrl: './home.html',
   styleUrl: './home.less',
 })
@@ -34,4 +35,5 @@ export class Home {
   selectIndex:number = 0
 
   options = ['推荐', '最新', '最热']
+  index:number = 0
 }
