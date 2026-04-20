@@ -7,12 +7,12 @@
 </nz-carousel>
 
 <div class="home-content">
-  <h2>网校课程</h2>
-  <h4>精选网校课程，满足你的学习兴趣。</h4>
+  <h2 class="text-center">网校课程</h2>
+  <h4 class="text-center">精选网校课程，满足你的学习兴趣。</h4>
   <div nz-row [nzGutter]="16">
   <div nz-col class="gutter-row" [nzSpan]="18">
       @for (item of courseList; track item; let idx = $index) {
-        <button nz-button nzType="text" [class]="idx===selectIndex ? 'course-type' : ''" (click)="handleSelect(idx, item.children)">{{item.type}}</button>
+        <button nz-button nzType="text" [class]="idx===selectIndex ? 'course-type bg' : ''" (click)="handleSelect(idx, item.children)">{{item.type}}</button>
       }
   </div>
   <div nz-col class="gutter-row" [nzSpan]="6">
@@ -20,14 +20,24 @@
   </div>
 </div>
 
+  <div class="btn-wrapper" nz-flex nzGap="middle" nzWrap="wrap">
+    @for (course of courseInfo; track course) {
+      <nz-card nzHoverable style="width:264px" [nzCover]="coverTemplate" [nzActions]="[actionSetting, actionEdit]">
+        <nz-card-meta [nzTitle]="course.name" />
+      </nz-card>
+      <ng-template #coverTemplate>
+        <img alt="example" [src]="course.url" />
+      </ng-template>
 
-
-@for (course of courseInfo; track course) {
-  <nz-card nzHoverable style="width:240px" [nzCover]="coverTemplate">
-    <nz-card-meta [nzTitle]="course.name" />
-  </nz-card>
-  <ng-template #coverTemplate>
-    <img alt="example" [src]="course.url" />
-  </ng-template>
-}
+      <ng-template #actionSetting>
+        <nz-icon nzType="usergroup-delete" nzTheme="outline" />
+        <span>{{course.count}}</span>
+        <nz-icon nzType="wechat" nzTheme="outline" />
+        <span>{{course.comments}}</span>
+      </ng-template>
+      <ng-template #actionEdit>
+        <span [style.color]="course.isFree?'green':'red'">{{course.isFree?"免费":course.price}}</span>
+      </ng-template>
+      }
+  </div>
 </div>

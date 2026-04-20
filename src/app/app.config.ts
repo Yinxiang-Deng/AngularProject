@@ -6,14 +6,18 @@ import { routes } from './app.routes';
 import { en_US, provideNzI18n } from 'ng-zorro-antd/i18n';
 import { registerLocaleData } from '@angular/common';
 import en from '@angular/common/locales/en';
+import { provideNzIcons } from 'ng-zorro-antd/icon';
+import { UsergroupDeleteOutline, WechatOutline } from '@ant-design/icons-angular/icons';
 
 registerLocaleData(en);
 
 export function loadTheme(themeService:ThemeService):Function {
   return () => themeService.changeTolocalThem();
 }
+const icons = [UsergroupDeleteOutline, WechatOutline];
+
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes), provideNzI18n(en_US),
+  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes), provideNzI18n(en_US), provideNzIcons(icons),
     {
       provide:APP_INITIALIZER,
       useFactory:loadTheme,
