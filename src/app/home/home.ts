@@ -7,11 +7,12 @@ import { FormsModule } from '@angular/forms';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzFlexModule } from 'ng-zorro-antd/flex';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { Card } from '../component/card/card';
 
 
 @Component({
   selector: 'app-home',
-  imports: [NzCarouselModule, NzButtonModule, NzSegmentedModule, NzGridModule, FormsModule, NzCardModule, NzFlexModule, NzIconModule],
+  imports: [NzCarouselModule, NzButtonModule, NzSegmentedModule, NzGridModule, FormsModule, NzCardModule, NzFlexModule, NzIconModule, Card],
   templateUrl: './home.html',
   styleUrl: './home.less',
 })
@@ -187,5 +188,9 @@ export class Home {
   handleSelect(idx: number, array?: any[]) {
     this.selectIndex = idx
     this.courseInfo = array
+  }
+
+  getOutput(e:any) {
+    console.log(e)
   }
 }

@@ -22,22 +22,7 @@
 
   <div class="btn-wrapper" nz-flex nzGap="middle" nzWrap="wrap">
     @for (course of courseInfo; track course) {
-      <nz-card nzHoverable style="width:264px" [nzCover]="coverTemplate" [nzActions]="[actionSetting, actionEdit]">
-        <nz-card-meta [nzTitle]="course.name" />
-      </nz-card>
-      <ng-template #coverTemplate>
-        <img alt="example" [src]="course.url" />
-      </ng-template>
-
-      <ng-template #actionSetting>
-        <nz-icon nzType="usergroup-delete" nzTheme="outline" />
-        <span>{{course.count}}</span>
-        <nz-icon nzType="wechat" nzTheme="outline" />
-        <span>{{course.comments}}</span>
-      </ng-template>
-      <ng-template #actionEdit>
-        <span [style.color]="course.isFree?'green':'red'">{{course.isFree?"免费":course.price}}</span>
-      </ng-template>
+      <app-card [couseObject]="course" (clickCard)="getOutput($event)"></app-card>
       }
   </div>
 </div>

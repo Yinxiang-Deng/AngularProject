@@ -1,0 +1,16 @@
+<nz-card nzHoverable style="width:264px" [nzCover]="coverTemplate" [nzActions]="[actionSetting, actionEdit]">
+  <nz-card-meta [nzTitle]="couseObject.name" />
+</nz-card>
+<ng-template #coverTemplate>
+  <img alt="example" [src]="couseObject.url" (click)="onClickCard()"/>
+</ng-template>
+
+<ng-template #actionSetting>
+  <nz-icon nzType="usergroup-delete" nzTheme="outline" />
+  <span>{{couseObject.count}}</span>
+  <nz-icon nzType="wechat" nzTheme="outline" />
+  <span>{{couseObject.comments}}</span>
+</ng-template>
+<ng-template #actionEdit>
+  <span [style.color]="couseObject.isFree?'green':'red'">{{couseObject.isFree?"免费":couseObject.price}}</span>
+</ng-template>
