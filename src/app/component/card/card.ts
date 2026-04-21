@@ -19,7 +19,8 @@ export class Card {
   }
 
   addCount() {
-    this.count++
+    this.count++;
+    console.log(this.count);
   }
 
 }

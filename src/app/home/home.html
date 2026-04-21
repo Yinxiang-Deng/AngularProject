@@ -21,8 +21,9 @@
 </div>
 
   <div class="btn-wrapper" nz-flex nzGap="middle" nzWrap="wrap">
+    <button (click)="add()">addcount</button>
     @for (course of courseInfo; track course) {
-      <app-card [couseObject]="course" (clickCard)="getOutput($event)"></app-card>
+      <app-card [couseObject]="course" (clickCard)="getOutput($event)" #child></app-card>
       }
   </div>
 </div>

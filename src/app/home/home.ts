@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { NzCarouselModule } from 'ng-zorro-antd/carousel';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzSegmentedModule } from 'ng-zorro-antd/segmented';
@@ -17,6 +17,9 @@ import { Card } from '../component/card/card';
   styleUrl: './home.less',
 })
 export class Home {
+  @ViewChild(Card) child!: Card;
+  // @ViewChildren('child') child!: QueryList<ElementRef>;
+
   list = [
     { src: 'images/carousel/IMG_1.PNG' },
     { src: 'images/carousel/IMG_2.JPG' },
@@ -175,8 +178,17 @@ export class Home {
     }
   ]
 
+  constructor() {
+    console.log('constructor:' + this.child);
+  }
+
   ngOnInit() {
-    this.courseInfo = this.courseList[0].children
+    this.courseInfo = this.courseList[0].children;
+    console.log('ngOnInit:' +this.child);
+  }
+
+  ngAfterViewInit() {
+    console.log('ngAfterViewInit:' +this.child);
   }
 
   selectIndex:number = 0
@@ -192,5 +204,10 @@ export class Home {
 
   getOutput(e:any) {
     console.log(e)
+  }
+
+  add() {
+    this.child.addCount();
+    // console.log(this.child);
   }
 }
