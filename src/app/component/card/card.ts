@@ -12,15 +12,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 export class Card {
   @Input() couseObject:any = {}
   @Output() clickCard = new EventEmitter<any>()
-  count:number = 0
 
   onClickCard(){
     this.clickCard.emit("this is a message from card component")
   }
-
-  addCount() {
-    this.count++;
-    console.log(this.count);
-  }
-
 }

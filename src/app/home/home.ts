@@ -8,6 +8,7 @@ import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzFlexModule } from 'ng-zorro-antd/flex';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { Card } from '../component/card/card';
+import { Count } from '../services/count';
 
 
 @Component({
@@ -17,7 +18,7 @@ import { Card } from '../component/card/card';
   styleUrl: './home.less',
 })
 export class Home {
-  @ViewChild(Card) child!: Card;
+  // @ViewChild(Card) child!: Card;
   // @ViewChildren('child') child!: QueryList<ElementRef>;
 
   list = [
@@ -178,17 +179,8 @@ export class Home {
     }
   ]
 
-  constructor() {
-    console.log('constructor:' + this.child);
-  }
-
-  ngOnInit() {
-    this.courseInfo = this.courseList[0].children;
-    console.log('ngOnInit:' +this.child);
-  }
-
-  ngAfterViewInit() {
-    console.log('ngAfterViewInit:' +this.child);
+  constructor(private count:Count) {
+    this.courseInfo = this.courseList[0].children
   }
 
   selectIndex:number = 0
@@ -207,7 +199,9 @@ export class Home {
   }
 
   add() {
-    this.child.addCount();
+    // this.child.addCount();
     // console.log(this.child);
+
+    this.count.addCount();
   }
 }
