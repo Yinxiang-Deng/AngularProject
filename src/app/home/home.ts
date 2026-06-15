@@ -30,7 +30,7 @@ export class Home {
     { src: 'images/carousel/IMG_3.JPG' },
     { src: 'images/carousel/IMG_4.JPG' },
     { src: 'images/carousel/IMG_5.jpg' },
-    { src: 'images/carousel/IMG_6.JPG' },
+    { src: 'images/carousel/IMG_6.jpg' },
   ]
 
   courseList = [

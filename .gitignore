@@ -66,3 +66,11 @@ logs/
 /e2e-results/
 /playwright-report/
 /test-results/
+
+# Project-specific: 学习资料 / 离线网页快照（不进版本库）
+knowledge/教程资料.zip
+knowledge/资料/
+knowledge/资料.zip
+*.zip
+public/images/carousel/AngularProject.html
+public/images/carousel/AngularProject_files/
