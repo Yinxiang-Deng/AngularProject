@@ -1,3 +1,4 @@
+// copied from https://github.com/yangjunhan/nz-themes, for tutorial please refer to https://ng.ant.design/docs/customize-theme/zh#%E5%8A%A8%E6%80%81%E5%88%87%E6%8D%A2%E4%B8%BB%E9%A2%98
 import { ThemeService } from './../../services/theme';
 import { Component, OnInit } from '@angular/core';
 import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
@@ -57,7 +58,7 @@ export class Header implements OnInit {
       link: '/for-else',
       list: [
         { name: '微信Aplan', link: '/wx-aplan' },
-        { name: '微信Aplan class', link: '/class' },
+        { name: 'class', link: '/class' },
         { name: '微信Aplan plan1', link: '/plan/1/introduction' },
         { name: '微信Aplan plan2', link: '/plan/2/introduction' },
         { name: '独立游戏', link: '/course/explore/indie' },
@@ -70,6 +71,7 @@ export class Header implements OnInit {
   ];
 
   // 要使用 `ngOnInit` 生命周期钩子，组件需要实现 `OnInit` 接口
+  // 会在组建初始化时候执行里面的代码，该代码也可以写在constructor里main会再出实话class时执行
   ngOnInit() {
    document.cookie="username=yinxiang"
    sessionStorage.setItem("theme", "dark  ")

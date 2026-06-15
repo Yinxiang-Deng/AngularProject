@@ -11,9 +11,9 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 })
 export class Card {
   @Input() couseObject:any = {}
-  @Output() clickCard = new EventEmitter<any>()
+  @Output() messsageEvent = new EventEmitter<string>()
 
   onClickCard(){
-    this.clickCard.emit("this is a message from card component")
+    this.messsageEvent.emit("this is a message from card component")
   }
 }

@@ -9,15 +9,18 @@ import { NzFlexModule } from 'ng-zorro-antd/flex';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { Card } from '../component/card/card';
 import { Count } from '../services/count';
+import { CommonModule } from '@angular/common';
+import { CountPipe } from '../component/pipe/count-pipe';
 
 
 @Component({
   selector: 'app-home',
-  imports: [NzCarouselModule, NzButtonModule, NzSegmentedModule, NzGridModule, FormsModule, NzCardModule, NzFlexModule, NzIconModule, Card],
+  imports: [NzCarouselModule, NzButtonModule, NzSegmentedModule, NzGridModule, FormsModule, NzCardModule, NzFlexModule, NzIconModule, Card, CommonModule, CountPipe],
   templateUrl: './home.html',
   styleUrl: './home.less',
 })
 export class Home {
+  // 配置访问子组件
   // @ViewChild(Card) child!: Card;
   // @ViewChildren('child') child!: QueryList<ElementRef>;
 
@@ -181,6 +184,7 @@ export class Home {
 
   constructor(private count:Count) {
     this.courseInfo = this.courseList[0].children
+    console.log('homepage constructor executed')
   }
 
   selectIndex:number = 0
@@ -194,14 +198,27 @@ export class Home {
     this.courseInfo = array
   }
 
-  getOutput(e:any) {
+  getOutput(e:string) {
     console.log(e)
   }
 
   add() {
+    // 访问子组建方法
     // this.child.addCount();
     // console.log(this.child);
 
     this.count.addCount();
+  }
+
+  ngOnInit() {
+    console.log("home page loaded")
+  }
+
+  ngOnChange() {
+    console.log("homeage changed")
+  }
+
+  ngOnDestroy() {
+    console.log('homepage destroyed')
   }
 }

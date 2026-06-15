@@ -23,7 +23,12 @@
   <button (click)="add()">addcount</button>
   <div class="btn-wrapper" nz-flex nzGap="middle" nzWrap="wrap">
     @for (course of courseInfo; track course) {
-      <app-card [couseObject]="course" (clickCard)="getOutput($event)" #child></app-card>
+      <!-- 父子组件通信， 父到子通过属性绑定 子到父通过事件  -->
+      <app-card [couseObject]="course" (messsageEvent)="getOutput($event)" #child></app-card>
       }
   </div>
+
+  <p>管道 {{'pipe' | uppercase}}</p>
+  <!-- 用自定义的count pipe，为240添加元字 -->
+  <p>{{240 | count:["收费", "不会太高"]}}</p>
 </div>

@@ -6,6 +6,7 @@ import { Class } from './home/class/class';
 import { Plan } from './home/plan/plan';
 import { Introduction } from './home/class/introduction/introduction';
 
+//定义路由
 export const routes: Routes = [
   // 按顺序匹配，先匹配到的先采用
   {path:'',component:Home},

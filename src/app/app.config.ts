@@ -16,6 +16,7 @@ export function loadTheme(themeService:ThemeService):Function {
 }
 const icons = [UsergroupDeleteOutline, WechatOutline];
 
+// provideRouter(routes)在配置路由
 export const appConfig: ApplicationConfig = {
   providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes), provideNzI18n(en_US), provideNzIcons(icons),
     {

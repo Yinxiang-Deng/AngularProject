@@ -9,8 +9,8 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class WxAplan {
   constructor(public router: ActivatedRoute ) {
-    this.router.params.subscribe((params:any) => {
-      console.log(params.password); // 输出路由参数
+    this.router.queryParams.subscribe((params:any) => {
+      console.log(params); // 输出路由参数
     });
   }
 }

@@ -10,4 +10,8 @@ export class Count {
     this.count++;
     console.log(this.count);
   }
+
+  getCount(count:number){
+    return this.count;
+  }
 }

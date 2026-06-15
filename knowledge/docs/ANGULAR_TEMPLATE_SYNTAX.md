@@ -47,7 +47,8 @@ export class MyComponent {
 
 ### 1.2 HTML Attribute 绑定 `[attr.xxx]`
 
-当 DOM 属性不存在时，使用 `attr.` 前缀绑定 HTML 属性：
+浏览器解析 HTML 时，会把大部分 HTML attribute 映射成 DOM property，但是不是所有 attribute 都有对应的 property。
+当 DOM 属性不存在时，Angular 没法赋值, 就需使用 `attr.` 前缀绑定并直接操作 HTML 属性：
 
 ```html
 <!-- 绑定无对应 DOM 属性的 HTML 属性 -->
@@ -59,6 +60,19 @@ export class MyComponent {
 <svg>
   <circle [attr.cx]="x" [attr.cy]="y" [attr.r]="radius" />
 </svg>
+
+<!-- 自定义data属性（没有 data-id 这个 DOM property）-->
+<div [attr.data-id]="userId"></div>
+```
+
+如何快速判断：
+可以在浏览器控制台测试, 如果 `'属性名' in 元素` 返回 `false`，就说明 DOM property 不存在，必须使用 `[attr.xxx]`。
+
+```javascript
+const btn = document.querySelector('button');
+console.log('disabled' in btn);     // true → 有 DOM property，可用 [disabled]
+console.log('aria-label' in btn);   // false → 无 DOM property，必须用 [attr.aria-label]
+console.log('data-id' in btn);      // false → 必须用 [attr.data-id]
 ```
 
 ### 1.3 CSS 类绑定 `[class.xxx]`
@@ -314,11 +328,36 @@ export class ParentComponent {
 
 双向绑定是属性绑定 `[]` 和事件绑定 `()` 的组合，也被称为 **"香蕉盒子"** 语法（banana in a box）。
 
-### 3.1 ngModel 双向绑定
+### 3.1 ngModel 双向绑定（获取表单数据）
+
+最常见的用途就是**获取表单数据**——把输入框的值实时绑定到组件变量上。
+
+**步骤 1：引入 `FormsModule`**
+
+```typescript
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  // ...
+  imports: [FormsModule],
+})
+```
+
+**步骤 2：在表单元素上加 `[(ngModel)]`，把值绑定到变量**
+
+```html
+<input id="framework" type="text" [(ngModel)]="favoriteFramework" />
+<p>你输入的是：{{ favoriteFramework }}</p>
+```
+
+组件中只需声明 `favoriteFramework = ''`，输入框的内容就会**双向同步**到这个变量。
+
+> 💡 这是非响应式表单（Template-Driven Form）的最简用法。如果有复杂校验需求，请用 `ReactiveFormsModule`，详见本仓库 [`零碎语法.md` - reactiveForm](./零碎语法.md)。
+
+### 3.1.1 更多表单元素示例
 
 ```html
 <!-- 需要导入 FormsModule -->
-<input [(ngModel)]="username">
 <input [(ngModel)]="password" type="password">
 <textarea [(ngModel)]="description"></textarea>
 <select [(ngModel)]="selectedOption">
