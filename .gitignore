@@ -21,12 +21,7 @@ yarn-error.log
 *.sublime-workspace
 
 # Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/mcp.json
+.vscode/
 .history/*
 
 # Miscellaneous
@@ -67,10 +62,4 @@ logs/
 /playwright-report/
 /test-results/
 
-# Project-specific: 学习资料 / 离线网页快照（不进版本库）
-knowledge/教程资料.zip
-knowledge/资料/
-knowledge/资料.zip
 *.zip
-public/images/carousel/AngularProject.html
-public/images/carousel/AngularProject_files/
